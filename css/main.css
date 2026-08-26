@@ -1,0 +1,670 @@
+@charset "UTF-8";
+
+
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 120px;
+
+  z-index: 1000;
+
+  background: rgba(255, 255, 255, 0.15);
+
+  transition:
+    height 0.5s ease,
+    color 0.5s ease;
+}
+
+.header_in {
+  width: min(1200px, calc(100% - 40px));
+  height: 120px;
+
+  margin: 0 auto;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: height 0.5s ease;
+}
+
+
+/* LOGO */
+
+h1 {
+  margin: 0;
+}
+
+h1 span {
+  font-family: "Petit Formal Script", cursive;
+
+  font-size: 3rem;
+  font-weight: bold;
+
+  transition: font-size 0.5s ease;
+}
+
+h1 i {
+  margin-left: 5px;
+
+  font-size: 1.5rem;
+
+  color: orangered;
+
+  vertical-align: top;
+}
+
+
+.nav_wrap {
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  gap: 5px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+nav ul li a {
+  display: block;
+
+  padding: 15px;
+
+  font-size: 17px;
+  font-weight: 500;
+
+  text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+nav ul li a:hover {
+  color: orangered;
+  transform: translateY(-2px);
+}
+
+
+
+
+header.on {
+  height: 70px;
+
+  background: rgba(0, 0, 0, 0.9);
+
+  color: #fff;
+}
+
+header.on .header_in {
+  height: 70px;
+}
+
+header.on h1 span {
+  font-size: 2rem;
+}
+
+header.on h1 i {
+  font-size: 1rem;
+}
+
+header.on nav ul li a {
+  padding: 10px;
+
+  font-size: 14px;
+}
+
+
+
+
+section {
+  position: relative;
+
+  width: 100%;
+  height: 100vh;
+
+  min-height: 600px;
+
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+
+section > video {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  z-index: 0;
+}
+
+
+/* 영상 어둡게 */
+
+.section_bg {
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.25);
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+
+
+
+.section_content,
+.main_text {
+  position: relative;
+
+  z-index: 5;
+
+  text-align: center;
+}
+
+.section_content {
+  color: #fff;
+}
+
+.section_content .number {
+  display: block;
+
+  margin-bottom: 20px;
+
+  font-size: 14px;
+  letter-spacing: 5px;
+  font-weight: bold;
+
+  opacity: 0.8;
+}
+
+section h2 {
+  margin: 0 0 25px;
+
+  font-size: clamp(45px, 7vw, 100px);
+
+  line-height: 1;
+
+  font-weight: 700;
+}
+
+.section_content p,
+.main_text .description {
+  margin: 0;
+
+  font-size: clamp(16px, 1.5vw, 22px);
+
+  line-height: 1.8;
+}
+
+
+
+
+#s1 {
+  background: #222;
+
+  color: #fff;
+}
+
+#s1 .section_bg {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.1),
+      rgba(0, 0, 0, 0.6)
+    );
+}
+
+.main_text {
+  width: min(900px, 90%);
+
+  transform: translateY(30px);
+
+  color: #fff;
+}
+
+.main_text .small_title {
+  margin-bottom: 25px;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  letter-spacing: 6px;
+}
+
+#s1 .main_text h2 {
+  margin-bottom: 30px;
+
+  font-size: clamp(45px, 8vw, 110px);
+
+  font-family: "Petit Formal Script", cursive;
+}
+
+
+
+
+.btnDown {
+  margin-top: 70px;
+
+  display: flex;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.btnDown span {
+  position: relative;
+
+  display: block;
+
+  width: 35px;
+  height: 35px;
+
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+
+  transform: rotate(-45deg);
+
+  font-size: 0;
+
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.btnDown:hover span {
+  color: orangered;
+
+  transform:
+    rotate(-45deg)
+    translate(-5px, -5px);
+}
+
+
+
+
+#s2 {
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.25),
+      rgba(0, 0, 0, 0.45)
+    ),
+    url("../img/bg1.jpg")
+    center center / cover no-repeat;
+
+  background-attachment: fixed;
+}
+
+
+
+#s3 {
+  background: #111;
+}
+
+#s3 .section_bg {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.overlay-video {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: none;
+
+  border: 0;
+
+  z-index: 0;
+}
+
+
+#s4 {
+  background: #222;
+}
+
+#s4 .section_bg {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+
+
+
+#s5 {
+  background:
+    linear-gradient(
+      rgba(0, 0, 0, 0.25),
+      rgba(0, 0, 0, 0.5)
+    ),
+    url("../img/bg.jpg")
+    center center / cover no-repeat;
+
+  background-attachment: fixed;
+}
+
+
+#s6 {
+  background: #111;
+}
+
+#s6 .section_bg {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+#s6 .section_content {
+  color: #fff;
+}
+
+
+
+.trigger {
+  display: none;
+
+  width: 35px;
+  height: 35px;
+
+  position: relative;
+
+  z-index: 1100;
+}
+
+.trigger .btn {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.trigger .btn span {
+  position: absolute;
+  left: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 2px;
+
+  background: #fff;
+
+  transition:
+    top 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    background 0.3s ease;
+}
+
+.trigger .btn span:nth-child(1) {
+  top: 6px;
+}
+
+.trigger .btn span:nth-child(2) {
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+.trigger .btn span:nth-child(3) {
+  bottom: 6px;
+}
+
+
+
+
+@media screen and (max-width: 930px) {
+
+    /* HEADER */
+
+    header {
+        height: 80px ;
+        z-index: 9999 ;
+    }
+
+    .header_in {
+        width: calc(100% - 40px) ;
+        height: 80px ;
+    }
+
+
+    /* LOGO */
+
+    h1 span {
+        font-size: 2rem ;
+    }
+
+
+    .trigger {
+        display: block ;
+
+        position: relative ;
+
+        width: 35px ;
+        height: 35px ;
+
+        border: 0 ;
+
+        z-index: 10002 ;
+    }
+
+    .trigger .btn {
+        position: relative;
+
+        display: block;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    .trigger .btn span {
+        position: absolute ;
+
+        left: 0 ;
+
+        width: 100% ;
+        height: 2px ;
+
+        background: #111 ;
+
+        transition: 0.3s;
+    }
+
+    .trigger .btn span:nth-child(1) {
+        top: 5px ;
+    }
+
+    .trigger .btn span:nth-child(2) {
+        top: 50% ;
+
+        transform: translateY(-50%);
+    }
+
+    .trigger .btn span:nth-child(3) {
+        bottom: 5px ;
+    }
+
+
+
+    .nav_wrap {
+        display: block ;
+
+        position: fixed ;
+
+        top: 0 ;
+        left: 0 ;
+
+        width: 100% ;
+        height: 100vh ;
+
+        padding: 0 ;
+
+        background: rgba(0, 0, 0, 0.65) ;
+
+        opacity: 0 ;
+        visibility: hidden ;
+
+        transition:
+            opacity 0.4s ease,
+            visibility 0.4s ease;
+
+        z-index: 10000 ;
+    }
+
+
+
+
+    .nav_wrap nav {
+        position: absolute ;
+
+        top: 0 ;
+        right: 0 ;
+
+        width: 74% ;
+        height: 100% ;
+
+        margin: 0 ;
+
+        padding: 100px 40px 40px ;
+
+        background: #fff ;
+
+        transform: translateX(100%) ;
+
+        transition:
+            transform 0.45s ease ;
+
+        overflow-y: auto;
+    }
+
+
+    .nav_wrap nav ul {
+        display: block ;
+
+        width: 100% ;
+
+        margin: 0 ;
+        padding: 0 ;
+    }
+
+    .nav_wrap nav ul li {
+        float: none ;
+
+        display: block ;
+
+        width: 100% ;
+    }
+
+    .nav_wrap nav ul li a {
+        display: block ;
+
+        width: 100% ;
+
+        padding: 28px 20px ;
+
+        border-bottom: 1px solid #ccc ;
+
+        font-size: 30px ;
+
+        color: #111 ;
+    }
+
+
+  
+
+    header.open .nav_wrap {
+        opacity: 1 ;
+
+        visibility: visible ;
+    }
+
+    header.open .nav_wrap nav {
+        transform: translateX(0) ;
+    }
+
+
+    
+
+    header.open .trigger {
+        position: fixed ;
+
+        top: 30px ;
+        right: 30px ;
+
+        z-index: 10003 ;
+    }
+
+    header.open .trigger .btn span {
+        background: #111 ;
+    }
+
+    header.open .trigger .btn span:nth-child(1) {
+        top: 50% ;
+
+        transform:
+            translateY(-50%)
+            rotate(45deg);
+    }
+
+    header.open .trigger .btn span:nth-child(2) {
+        opacity: 0 ;
+    }
+
+    header.open .trigger .btn span:nth-child(3) {
+        top: 50% ;
+        bottom: auto ;
+
+        transform:
+            translateY(-50%)
+            rotate(-45deg);
+    }
+
+}
